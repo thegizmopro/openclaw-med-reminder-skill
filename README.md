@@ -213,7 +213,7 @@ Old installs had one scheduler job per dose (`fire_*`, `check_*`, `miss_*`, dige
 
 Legacy state fields (`status`, `confirmed_dose`, `last_taken`, `next_due`) keep being written for one release, so rolling back the code doesn't lose anything.
 
-To roll the scheduler back manually: `python3 setup-tasks.py --clear` removes the tick (and legacy jobs), or per OS — `schtasks /delete /tn "\MedReminder\tick-<hash>"` on Windows, `launchctl unload ~/Library/LaunchAgents/<label>.plist` on macOS, edit the marked block out of `crontab -e` (or `systemctl --user disable <unit>.timer`) on Linux.
+To roll the scheduler back manually: `python3 setup-tasks.py --clear` removes the tick and legacy jobs (unrecognized tasks in `\MedReminder\` are only listed — they are deleted only when named explicitly via `--purge "N1,N2"`, issue #32), or per OS — `schtasks /delete /tn "\MedReminder\tick-<hash>"` on Windows, `launchctl unload ~/Library/LaunchAgents/<label>.plist` on macOS, edit the marked block out of `crontab -e` (or `systemctl --user disable <unit>.timer`) on Linux.
 
 ---
 

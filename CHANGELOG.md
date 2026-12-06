@@ -32,3 +32,8 @@ The semantic version bump happens at ClawHub publish time, not here.
   the audit. Sends from a generation an undo superseded are dropped too: the
   redone occurrence gets its own fresh sends. Delivery notes (`delivery#…`)
   resolve their underlying dose the same way.
+- **Name-explicit purge (issue #32).** Unrecognized tasks in `\MedReminder\`
+  are never deleted implicitly, by `--clear` or during migration.
+  `--purge-unknown` is replaced by `--purge "N1,N2"`, which deletes exactly
+  the named tasks and refuses protected ticks; every unrecognized task is
+  listed with the exact `--purge` invocation that would remove it.
