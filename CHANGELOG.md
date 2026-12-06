@@ -25,3 +25,10 @@ The semantic version bump happens at ClawHub publish time, not here.
   dose times) are visible to the configured messaging provider and chat
   members, and are not end-to-end encrypted. It recommends a private/DM
   channel.
+- **No re-prompts for resolved doses.** `_retry_scan` re-reads the occurrence's
+  live outcome and generation before queueing a retry send (issue #30). A dose
+  recorded taken or skipped never gets a repeat reminder — the old path could
+  re-prompt a dose the user already logged, a duplicate-dose risk flagged by
+  the audit. Sends from a generation an undo superseded are dropped too: the
+  redone occurrence gets its own fresh sends. Delivery notes (`delivery#…`)
+  resolve their underlying dose the same way.
